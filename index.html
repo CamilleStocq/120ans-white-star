@@ -130,8 +130,8 @@
   .card:active{cursor:grabbing}
   @keyframes tease{0%,60%,100%{translate:0 0}75%{translate:0 -14px}85%{translate:0 -4px}}
 
-  .hint{position:absolute;left:1.25rem;right:1.25rem;top:calc(50% + var(--w) * .35 + 2.2rem);display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:opacity .3s;pointer-events:none}
-  .hint p{font-family:var(--script);color:var(--paper,#FFFDF8);font-size:clamp(.95rem,4.2vw,1.25rem);letter-spacing:.04em;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .6s ease .9s, transform .6s ease .9s}
+  .hint{position:absolute;left:1.25rem;right:1.25rem;top:calc(50% + var(--w) * .35 + 1.1rem);display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:opacity .3s;pointer-events:none}
+  .hint p{font-family:var(--script);color:var(--paper,#FFFDF8);font-size:clamp(.72rem,3vw,.85rem);letter-spacing:.03em;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .6s ease .9s, transform .6s ease .9s}
   .hint p span{display:inline-block;margin-right:.4em;animation:hintUp 1.6s ease-in-out infinite}
   #intro.opened .hint p{opacity:.92;transform:none}
   @keyframes hintUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
