@@ -202,6 +202,8 @@
 
   /* Calendrier brodé (calendrier.png) : mars 2027, le 27 entouré */
   #calendrier > .wrap{margin-top:-160px}   /* remonté de 100px */
+  #calendrier{z-index:1}
+  #parcours{z-index:2}   /* la dentelle du parcours passe par-dessus le calendrier */
   #parcours > .wrap{margin-top:-160px}   /* même écart que compte à rebours → calendrier */
   .cal{position:relative;max-width:560px;margin:0 auto;aspect-ratio:658/591;container-type:inline-size;rotate:-1deg}
   .cal img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(70,0,12,.35))}
