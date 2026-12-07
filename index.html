@@ -277,6 +277,12 @@
   .replay.show{opacity:1;pointer-events:auto}
   .replay:hover{transform:rotate(20deg)}
   .replay svg{width:24px;height:24px}
+  /* petite flèche « faites défiler » en bas à gauche */
+  .swipe{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;width:40px;height:40px;border-radius:50%;border:none;padding:0;background:var(--lace);color:var(--red);cursor:pointer;
+    box-shadow:0 6px 14px rgba(60,0,10,.32);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+  .swipe.show{opacity:.95;pointer-events:auto}
+  .swipe svg{width:20px;height:20px;animation:swipeDown 1.6s ease-in-out infinite}
+  @keyframes swipeDown{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 
   /* ---------- Ordinateur ---------- */
   @media (min-width:900px){
@@ -302,6 +308,7 @@
     .section-title p{font-size:1.3rem}
     .actions{flex-direction:row;justify-content:center}
     .replay{right:1.5rem;bottom:1.5rem}
+    .swipe{left:1.5rem;bottom:1.5rem}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -517,6 +524,7 @@
 
 <footer><span class="caps">Royal White Star A.C.</span>120 ans d'athlétisme en rouge &amp; blanc · 1907 – 2027</footer>
 
+<button class="swipe" id="swipe" aria-label="Faire défiler vers le bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15M6 13l6 6 6-6"/></svg></button>
 <button class="replay" id="replay" aria-label="Relancer les confettis"><svg><use href="#i-star"/></svg></button>
 
 <script>
@@ -783,11 +791,22 @@ function pullOut(){
     card.style.transform = `translateY(${toY}px) rotate(0deg) scale(${scale})`;
     setTimeout(() => {
       intro.classList.add('gone'); document.body.classList.remove('locked');
-      burst(); countUp(); $('replay').classList.add('show');
+      burst(); countUp(); $('replay').classList.add('show'); swipeCheck();
     }, reduce ? 0 : 2200);
   }, reduce ? 0 : 420);
 }
 $('replay').addEventListener('click', burst);
+
+/* --- flèche « faites défiler » : visible tant qu'on n'est pas arrivé en bas --- */
+let swipeOn = false;
+function swipeCheck() {
+  swipeOn = true;
+  const bas = innerHeight + scrollY >= document.documentElement.scrollHeight - 160;
+  $('swipe').classList.toggle('show', !bas);
+}
+addEventListener('scroll', () => { if (swipeOn) swipeCheck(); }, { passive: true });
+addEventListener('resize', () => { if (swipeOn) swipeCheck(); });
+$('swipe').addEventListener('click', () => scrollBy({ top: innerHeight * .8, behavior: reduce ? 'auto' : 'smooth' }));
 
 /* --- Ajout à l'agenda (.ics) --- */
 const icsDate = dt => dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
