@@ -130,7 +130,11 @@
   .card:active{cursor:grabbing}
   @keyframes tease{0%,60%,100%{translate:0 0}75%{translate:0 -14px}85%{translate:0 -4px}}
 
-  .hint{margin-top:2.2rem;margin-bottom:auto;display:flex;flex-direction:column;align-items:center;gap:.5rem;min-height:4.5rem;transition:opacity .3s}
+  .hint{position:absolute;left:1.25rem;right:1.25rem;top:calc(50% + var(--w) * .35 + 2.2rem);display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:opacity .3s;pointer-events:none}
+  .hint p{font-family:var(--script);color:var(--paper,#FFFDF8);font-size:clamp(.95rem,4.2vw,1.25rem);letter-spacing:.04em;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .6s ease .9s, transform .6s ease .9s}
+  .hint p span{display:inline-block;margin-right:.4em;animation:hintUp 1.6s ease-in-out infinite}
+  #intro.opened .hint p{opacity:.92;transform:none}
+  @keyframes hintUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
   #intro.pulled :is(.env-shadow,.env-back,.env-front,.addr,.postmark,.seal){transition:transform .8s cubic-bezier(.5,0,.75,0), opacity .5s;transform:translateY(110vh)}
   #intro.pulled .env-flap{transition:transform .8s cubic-bezier(.5,0,.75,0);transform:translateY(110vh) rotateX(180deg)}
@@ -381,7 +385,7 @@
       </button>
     </div>
 
-    <div class="hint" aria-hidden="true"></div>
+    <div class="hint"><p><span aria-hidden="true">↑</span>Glisse la carte vers le haut</p></div>
   </div>
 </div>
 
